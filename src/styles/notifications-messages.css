@@ -1,0 +1,16 @@
+/* Header Navigation Styles */
+.header-nav {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.desktop-nav {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.mobile-nav {
+    display: none;
+}
