@@ -2,50 +2,1251 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>Travelogue India - Incredible India Travel Stories</title>
-    
-    <!-- Mobile App Meta Tags -->
-    <meta name="format-detection" content="telephone=no" />
-    <meta name="msapplication-tap-highlight" content="no" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="theme-color" content="#1a1a2e" />
-    
-    <!-- PWA Manifest -->
-    <link rel="manifest" href="/manifest.json" />
-    
-    <!-- App Icons -->
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    
-    <!-- PWA iOS Support -->
-    <meta name="apple-mobile-web-app-title" content="Travelogue India" />
-    <link rel="apple-touch-startup-image" href="/icon-512x512.png" />
-    
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TorqLoop | Industrial Intelligence System</title>
+    <meta
+      name="description"
+      content="TorqLoop is an industrial intelligence system that turns machine signals into structured, explainable operational insight."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg:            #f5f2eb;
+        --bg-soft:       #faf8f4;
+        --panel:         #fffefb;
+        --line:          rgba(22, 32, 46, 0.12);
+        --line-mid:      rgba(22, 32, 46, 0.18);
+        --line-strong:   rgba(22, 32, 46, 0.28);
+        --text:          #13202f;
+        --muted:         #586472;
+        --muted-soft:    #8a96a2;
+        --accent:        #0a6e7c;
+        --accent-light:  rgba(10, 110, 124, 0.09);
+        --ink:           #1e3045;
+        --shadow-sm:     0 2px 8px rgba(18, 30, 46, 0.06);
+        --shadow:        0 12px 40px rgba(18, 30, 46, 0.08), 0 2px 8px rgba(18, 30, 46, 0.04);
+        --shadow-lg:     0 28px 64px rgba(18, 30, 46, 0.1), 0 4px 16px rgba(18, 30, 46, 0.06);
+        --container:     min(1160px, calc(100vw - 3rem));
+        --radius:        2px;
+        --serif:         "DM Serif Display", Georgia, serif;
+        --sans:          "DM Sans", "Segoe UI", sans-serif;
+        --mono:          "DM Mono", "Courier New", monospace;
+      }
+
+      *, *::before, *::after { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+
+      body {
+        margin: 0;
+        color: var(--text);
+        background-color: var(--bg);
+        background-image:
+          radial-gradient(ellipse 60% 40% at 0% 0%, rgba(10, 110, 124, 0.07) 0%, transparent 55%),
+          radial-gradient(ellipse 40% 30% at 100% 80%, rgba(22, 50, 80, 0.04) 0%, transparent 50%);
+        font-family: var(--sans);
+        font-size: 16px;
+        line-height: 1.7;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a { color: inherit; text-decoration: none; }
+      img { max-width: 100%; display: block; }
+      p { margin: 0; }
+      ul { margin: 0; padding: 0; list-style: none; }
+
+      .container {
+        width: var(--container);
+        margin: 0 auto;
+      }
+
+      /* ─── HEADER ─────────────────────────────────────────── */
+
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        border-bottom: 1px solid var(--line);
+        backdrop-filter: blur(20px) saturate(1.4);
+        -webkit-backdrop-filter: blur(20px) saturate(1.4);
+        background: rgba(245, 242, 235, 0.84);
+      }
+
+      .header-inner {
+        min-height: 80px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 2rem;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .brand-mark {
+        width: 2.7rem;
+        height: 2.7rem;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: #43556b;
+        color: #fff;
+        font-family: var(--mono);
+        font-size: 0.9rem;
+        font-weight: 500;
+        letter-spacing: 0.02em;
+        flex-shrink: 0;
+      }
+
+      .brand-wordmark {
+        display: flex;
+        align-items: center;
+        line-height: 1;
+      }
+
+      .brand-name {
+        font-family: var(--sans);
+        font-size: 0.95rem;
+        font-weight: 600;
+        letter-spacing: 0.26em;
+        text-transform: uppercase;
+        color: var(--text);
+      }
+
+      .site-nav {
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+      }
+
+      .site-nav a {
+        padding: 0.4rem 0.85rem;
+        color: var(--muted);
+        font-size: 0.875rem;
+        font-weight: 400;
+        letter-spacing: 0.01em;
+        border-radius: 999px;
+        transition: color 0.15s, background 0.15s;
+      }
+
+      .site-nav a:hover,
+      .site-nav a:focus-visible {
+        color: var(--text);
+        background: rgba(22, 32, 46, 0.06);
+      }
+
+      /* ─── HERO ───────────────────────────────────────────── */
+
+      .hero {
+        padding: 5.5rem 0 5rem;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1fr minmax(320px, 420px);
+        gap: 4rem;
+        align-items: center;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        margin: 0 0 1.25rem;
+        color: var(--accent);
+        font-family: var(--mono);
+        font-size: 0.75rem;
+        font-weight: 500;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      .eyebrow::before {
+        content: "";
+        display: inline-block;
+        width: 1.6rem;
+        height: 1px;
+        background: var(--accent);
+        flex-shrink: 0;
+      }
+
+      h1 {
+        margin: 0;
+        font-family: var(--serif);
+        font-size: clamp(3.2rem, 7.5vw, 5.8rem);
+        font-weight: 400;
+        line-height: 0.98;
+        letter-spacing: -0.02em;
+        color: var(--ink);
+      }
+
+      h2 {
+        margin: 0;
+        font-family: var(--serif);
+        font-size: clamp(1.9rem, 3.8vw, 3rem);
+        font-weight: 400;
+        line-height: 1.05;
+        letter-spacing: -0.025em;
+        color: var(--ink);
+      }
+
+      h3 {
+        margin: 0;
+        font-family: var(--serif);
+        font-size: 1.45rem;
+        font-weight: 400;
+        line-height: 1.15;
+        letter-spacing: -0.015em;
+        color: var(--ink);
+      }
+
+      .hero-lead {
+        max-width: 36rem;
+        margin-top: 1.6rem;
+        color: var(--muted);
+        font-size: 1.06rem;
+        font-weight: 300;
+        line-height: 1.72;
+      }
+
+      /* Hero panel */
+
+      .hero-panel {
+        position: relative;
+        padding: 1.75rem;
+        border: 1px solid var(--line-mid);
+        background: linear-gradient(160deg, rgba(255,255,251,0.92), rgba(255,255,248,0.78));
+        box-shadow: var(--shadow-lg);
+        border-radius: var(--radius);
+        overflow: hidden;
+      }
+
+      .hero-panel::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(135deg, rgba(10,110,124,0.04) 0%, transparent 60%);
+        pointer-events: none;
+      }
+
+      .panel-kicker {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-bottom: 1.5rem;
+        color: var(--muted-soft);
+        font-family: var(--mono);
+        font-size: 0.72rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      .panel-kicker::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: var(--line);
+      }
+
+      .signal-diagram {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+      }
+
+      .signal-node {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 1rem;
+        align-items: center;
+        padding: 1rem 1.1rem;
+        background: rgba(255, 255, 255, 0.8);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        transition: border-color 0.2s, box-shadow 0.2s;
+      }
+
+      .signal-node:hover {
+        border-color: var(--line-strong);
+        box-shadow: var(--shadow-sm);
+      }
+
+      .signal-node + .signal-arrow + .signal-node {
+        margin-top: 0;
+      }
+
+      .signal-node strong {
+        display: block;
+        font-size: 0.9rem;
+        font-weight: 500;
+        letter-spacing: 0.02em;
+        color: var(--text);
+      }
+
+      .signal-node span.desc {
+        display: block;
+        margin-top: 0.2rem;
+        color: var(--muted);
+        font-size: 0.84rem;
+        font-weight: 300;
+        line-height: 1.5;
+      }
+
+      .signal-node .index {
+        font-family: var(--mono);
+        font-size: 0.72rem;
+        color: var(--muted-soft);
+        letter-spacing: 0.06em;
+      }
+
+      .signal-arrow {
+        display: flex;
+        justify-content: center;
+        padding: 0.25rem 0;
+      }
+
+      .signal-arrow::before {
+        content: "";
+        width: 1px;
+        height: 1.4rem;
+        background: linear-gradient(180deg, var(--line-strong), rgba(22,32,46,0.06));
+      }
+
+      /* ─── SECTIONS ───────────────────────────────────────── */
+
+      .section {
+        padding: 5.5rem 0;
+      }
+
+      .section-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin: 0 0 1.25rem;
+        color: var(--muted-soft);
+        font-family: var(--mono);
+        font-size: 0.72rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+
+      .section-label::before {
+        content: "";
+        display: inline-block;
+        width: 1.2rem;
+        height: 1px;
+        background: var(--muted-soft);
+        flex-shrink: 0;
+      }
+
+      .section-copy {
+        margin-top: 1.4rem;
+        color: var(--muted);
+        font-size: 1rem;
+        font-weight: 300;
+        line-height: 1.75;
+      }
+
+      .section-copy p + p {
+        margin-top: 1rem;
+      }
+
+      /* ─── OVERVIEW ───────────────────────────────────────── */
+
+      .intro-block {
+        display: grid;
+        grid-template-columns: 1fr;
+      }
+
+      /* ─── SYSTEM ─────────────────────────────────────────── */
+
+      .system-shell {
+        margin-top: 2rem;
+        padding: 2rem;
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 251, 0.6);
+        border-radius: var(--radius);
+        overflow: hidden;
+      }
+
+      .system-flow {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 0;
+        align-items: stretch;
+      }
+
+      .flow-node {
+        padding: 1.4rem 1rem;
+        border: 1px solid var(--line);
+        background: var(--panel);
+        text-align: center;
+        border-radius: var(--radius);
+        transition: border-color 0.2s, box-shadow 0.2s;
+      }
+
+      .flow-node:hover {
+        border-color: var(--line-strong);
+        box-shadow: var(--shadow-sm);
+        z-index: 1;
+        position: relative;
+      }
+
+      .flow-node strong {
+        display: block;
+        font-family: var(--mono);
+        font-size: 0.78rem;
+        font-weight: 500;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--text);
+      }
+
+      .flow-node span {
+        display: block;
+        margin-top: 0.5rem;
+        color: var(--muted);
+        font-size: 0.82rem;
+        font-weight: 300;
+        line-height: 1.5;
+      }
+
+      .flow-line {
+        align-self: center;
+        height: 1px;
+        background: linear-gradient(90deg, var(--line-mid), var(--line-mid));
+        position: relative;
+      }
+
+      .flow-line::after {
+        content: "";
+        position: absolute;
+        right: -3px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 5px;
+        height: 5px;
+        border-right: 1px solid var(--line-strong);
+        border-top: 1px solid var(--line-strong);
+        rotate: 45deg;
+      }
+
+      /* ─── MODULES ────────────────────────────────────────── */
+
+      .modules-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.85fr);
+        gap: 1.25rem;
+        margin-top: 2rem;
+      }
+
+      .modules-column {
+        display: grid;
+        gap: 1.25rem;
+        align-content: start;
+      }
+
+      .modules-column.stagger-right {
+        padding-top: 0rem;
+      }
+
+      .module-card {
+        padding: 2rem 2rem 1.75rem;
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 251, 0.72);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow-sm);
+        transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .module-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 3px;
+        height: 100%;
+        background: linear-gradient(180deg, var(--accent), rgba(10,110,124,0.3));
+        opacity: 0;
+        transition: opacity 0.2s;
+      }
+
+      .module-card:hover {
+        border-color: var(--line-mid);
+        box-shadow: var(--shadow);
+        transform: translateY(-1px);
+      }
+
+      .module-card:hover::before {
+        opacity: 1;
+      }
+
+      .module-card.tall {
+        min-height: 260px;
+      }
+
+      .module-index {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        color: var(--accent);
+        font-family: var(--mono);
+        font-size: 0.72rem;
+        font-weight: 500;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        margin-bottom: 0.85rem;
+      }
+
+      .module-card h3 {
+        margin-bottom: 0.9rem;
+      }
+
+      .module-card p {
+        color: var(--muted);
+        font-size: 0.95rem;
+        font-weight: 300;
+        line-height: 1.7;
+      }
+
+      /* ─── TECHNICAL LAYERS ───────────────────────────────── */
+
+      .layer-stack {
+        display: grid;
+        gap: 1.25rem;
+      }
+
+      .split-row {
+        display: grid;
+        grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+        gap: 1.25rem;
+        align-items: stretch;
+      }
+
+      .split-row.reverse {
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      }
+
+      .technical-card {
+        padding: 2.25rem;
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 251, 0.7);
+        border-radius: var(--radius);
+      }
+
+      .technical-visual {
+        padding: 1.75rem;
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 251, 0.5);
+        border-radius: var(--radius);
+        display: flex;
+        align-items: center;
+      }
+
+      .technical-card .section-copy {
+        margin-top: 1.2rem;
+      }
+
+      .technical-card ul {
+        margin-top: 1.2rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+
+      .technical-card ul li {
+        display: flex;
+        align-items: baseline;
+        gap: 0.6rem;
+        color: var(--muted);
+        font-size: 0.93rem;
+        font-weight: 300;
+      }
+
+      .technical-card ul li::before {
+        content: "—";
+        color: var(--accent);
+        font-family: var(--mono);
+        font-size: 0.8rem;
+        flex-shrink: 0;
+      }
+
+      .diagram-grid {
+        width: 100%;
+      }
+
+      .diagram-row {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.75rem;
+      }
+
+      .diagram-box {
+        padding: 1rem 0.9rem;
+        border: 1px solid var(--line);
+        background: var(--bg-soft);
+        border-radius: var(--radius);
+        min-height: 100px;
+        transition: border-color 0.2s;
+      }
+
+      .diagram-box:hover {
+        border-color: var(--line-strong);
+      }
+
+      .diagram-box strong {
+        display: block;
+        font-family: var(--mono);
+        font-size: 0.74rem;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--text);
+      }
+
+      .diagram-box span {
+        display: block;
+        margin-top: 0.65rem;
+        color: var(--muted);
+        font-size: 0.83rem;
+        font-weight: 300;
+        line-height: 1.5;
+      }
+
+      /* ─── STATEMENT ──────────────────────────────────────── */
+
+      .statement {
+        padding: 7rem 0;
+      }
+
+      .statement-shell {
+        padding: 3rem 0;
+        border-top: 1px solid var(--line-strong);
+        border-bottom: 1px solid var(--line-strong);
+        display: grid;
+        grid-template-columns: minmax(0, 0.6fr) 1fr;
+        gap: 4rem;
+        align-items: center;
+      }
+
+      .statement h2 {
+        font-size: clamp(2rem, 4.5vw, 3.8rem);
+        line-height: 1.0;
+      }
+
+      .statement p {
+        color: var(--muted);
+        font-size: 1.02rem;
+        font-weight: 300;
+        line-height: 1.75;
+      }
+
+      /* ─── PRINCIPLES ─────────────────────────────────────── */
+
+      .principles-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 1px;
+        background: var(--line);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        overflow: hidden;
+        margin-top: 2rem;
+      }
+
+      .principle-card {
+        padding: 1.75rem 1.5rem;
+        background: rgba(255, 255, 251, 0.72);
+        transition: background 0.2s;
+      }
+
+      .principle-card:hover {
+        background: rgba(255, 255, 251, 0.95);
+      }
+
+      .principle-card h3 {
+        font-size: 1.2rem;
+        margin-bottom: 0.75rem;
+      }
+
+      .principle-card p {
+        color: var(--muted);
+        font-size: 0.92rem;
+        font-weight: 300;
+        line-height: 1.65;
+      }
+
+      /* ─── SUMMARY ────────────────────────────────────────── */
+
+      .summary-block {
+        display: grid;
+        grid-template-columns: minmax(0, 42rem) 1fr;
+        gap: 2rem;
+      }
+
+      .summary-copy {
+        max-width: 38rem;
+      }
+
+      /* ─── FOOTER ─────────────────────────────────────────── */
+
+      .site-footer {
+        padding: 3.5rem 0 4.5rem;
+        border-top: 1px solid var(--line);
+        margin-top: 2rem;
+      }
+
+      .footer-inner {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 2rem;
+        flex-wrap: wrap;
+      }
+
+      .footer-brand {
+        display: flex;
+        align-items: center;
+        gap: 0.85rem;
+      }
+
+      .footer-title {
+        font-family: var(--sans);
+        font-size: 0.88rem;
+        font-weight: 500;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--text);
+        margin: 0;
+      }
+
+      .footer-tagline {
+        margin: 0.3rem 0 0;
+        color: var(--muted-soft);
+        font-size: 0.86rem;
+        font-weight: 300;
+      }
+
+      .footer-right {
+        text-align: right;
+      }
+
+      .footer-copy {
+        color: var(--muted-soft);
+        font-size: 0.86rem;
+        font-weight: 300;
+        margin: 0;
+        line-height: 1.65;
+      }
+
+      /* ─── DIVIDER ────────────────────────────────────────── */
+
+      .section-divider {
+        width: var(--container);
+        margin: 0 auto;
+        height: 1px;
+        background: var(--line);
+      }
+
+      /* ─── RESPONSIVE ─────────────────────────────────────── */
+
+      @media (max-width: 980px) {
+        .hero-grid,
+        .modules-layout,
+        .split-row,
+        .split-row.reverse,
+        .intro-block,
+        .summary-block,
+        .statement-shell {
+          grid-template-columns: 1fr;
+          gap: 2rem;
+        }
+
+        .principles-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .system-flow {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 0.75rem;
+        }
+
+        .flow-line:nth-child(6),
+        .flow-line:nth-child(8) {
+          display: none;
+        }
+
+        .hero {
+          padding-top: 3.5rem;
+        }
+
+        h1 {
+          font-size: clamp(2.8rem, 10vw, 4.5rem);
+        }
+
+        .statement h2 {
+          font-size: clamp(1.9rem, 7vw, 3rem);
+        }
+
+        .statement-shell {
+          gap: 2rem;
+        }
+
+        .modules-column.stagger-right {
+          padding-top: 0;
+        }
+      }
+
+      @media (max-width: 680px) {
+        :root {
+          --container: calc(100vw - 2rem);
+        }
+
+        .header-inner {
+          flex-direction: row;
+          min-height: 68px;
+        }
+
+        .site-nav {
+          gap: 0;
+        }
+
+        .site-nav a {
+          padding: 0.35rem 0.6rem;
+          font-size: 0.82rem;
+        }
+
+        .principles-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .system-flow {
+          grid-template-columns: repeat(1, 1fr);
+        }
+
+        .flow-line {
+          width: 1px;
+          height: 1.6rem;
+          justify-self: center;
+          background: linear-gradient(180deg, var(--line-mid), transparent);
+        }
+
+        .flow-line::after {
+          display: none;
+        }
+
+        .section { padding: 3.5rem 0; }
+        .statement { padding: 4.5rem 0; }
+
+        .diagram-row {
+          grid-template-columns: 1fr;
+        }
+
+        .footer-right {
+          text-align: left;
+        }
+      }
+
+      /* ─── ENTRY ANIMATIONS ───────────────────────────────── */
+
+      @media (prefers-reduced-motion: no-preference) {
+        .hero-copy,
+        .hero-panel {
+          animation: fadeUp 0.7s ease both;
+        }
+
+        .hero-panel {
+          animation-delay: 0.12s;
+        }
+
+        @keyframes fadeUp {
+          from {
+            opacity: 0;
+            transform: translateY(16px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+      }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-    
-    <!-- PWA Service Worker -->
-    <script>
-      if ('serviceWorker' in navigator) {
-        window.addEventListener('load', () => {
-          navigator.serviceWorker.register('/sw.js')
-            .then((registration) => {
-              console.log('SW registered: ', registration);
-            })
-            .catch((registrationError) => {
-              console.log('SW registration failed: ', registrationError);
-            });
-        });
-      }
-    </script>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#top" id="top" aria-label="TorqLoop home">
+          <span class="brand-mark">TL</span>
+          <span class="brand-wordmark brand-name">TorqLoop</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="#overview">Overview</a>
+          <a href="#system">System</a>
+          <a href="#modules">Modules</a>
+          <a href="#principles">Principles</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <section class="hero" aria-labelledby="hero-heading">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">Industrial Intelligence System</p>
+            <h1 id="hero-heading">Understand Your Machines.</h1>
+            <p class="hero-lead">
+              TorqLoop is a structured system for turning electrical and operational machine
+              signals into usable, explainable insight — without manual input, black-box logic, or
+              unnecessary abstraction.
+            </p>
+          </div>
+
+          <div class="hero-panel" aria-label="System signal flow">
+            <p class="panel-kicker">Signal Structure</p>
+            <div class="signal-diagram">
+              <div class="signal-node">
+                <div>
+                  <strong>Machines</strong>
+                  <span class="desc">Current, voltage, thermal and runtime behavior</span>
+                </div>
+                <span class="index">01</span>
+              </div>
+              <div class="signal-arrow" aria-hidden="true"></div>
+              <div class="signal-node">
+                <div>
+                  <strong>STICH</strong>
+                  <span class="desc">Structured, typed and deterministic signal formatting</span>
+                </div>
+                <span class="index">02</span>
+              </div>
+              <div class="signal-arrow" aria-hidden="true"></div>
+              <div class="signal-node">
+                <div>
+                  <strong>TorqLoop Logic</strong>
+                  <span class="desc">Interpretation layers that convert signals into understanding</span>
+                </div>
+                <span class="index">03</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-divider" aria-hidden="true"></div>
+
+      <!-- OVERVIEW -->
+      <section class="section" id="overview" aria-labelledby="overview-heading">
+        <div class="container intro-block">
+          <div>
+            <p class="section-label">Introduction</p>
+            <h2 id="overview-heading">An industrial intelligence system built from first principles.</h2>
+            <div class="section-copy">
+              <p>
+                TorqLoop starts with a simple premise: machines already generate enough signals to
+                understand how a factory operates. Those signals should be sufficient to reveal
+                machine health, production behavior, energy usage, component condition, and power
+                quality.
+              </p>
+              <p>
+                The system is designed to make that understanding usable and grounded. It does not
+                depend on manual data entry, external software integrations, or opaque assumptions.
+                It builds upward from measurable inputs.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-divider" aria-hidden="true"></div>
+
+      <!-- SYSTEM OVERVIEW -->
+      <section class="section" id="system" aria-labelledby="system-heading">
+        <div class="container">
+          <p class="section-label">System Overview</p>
+          <div class="system-shell" role="img" aria-label="Signal processing pipeline from machines to insights">
+            <div class="system-flow">
+              <div class="flow-node">
+                <strong>Machines</strong>
+                <span>Signal origin</span>
+              </div>
+              <div class="flow-line" aria-hidden="true"></div>
+              <div class="flow-node">
+                <strong>STICH</strong>
+                <span>Data correctness</span>
+              </div>
+              <div class="flow-line" aria-hidden="true"></div>
+              <div class="flow-node">
+                <strong>Logic</strong>
+                <span>Deterministic interpretation</span>
+              </div>
+              <div class="flow-line" aria-hidden="true"></div>
+              <div class="flow-node">
+                <strong>Modules</strong>
+                <span>Focused responsibilities</span>
+              </div>
+              <div class="flow-line" aria-hidden="true"></div>
+              <div class="flow-node">
+                <strong>Insights</strong>
+                <span>Explainable outputs</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-divider" aria-hidden="true"></div>
+
+      <!-- MODULES -->
+      <section class="section" id="modules" aria-labelledby="modules-heading">
+        <div class="container">
+          <p class="section-label">Core Modules</p>
+          <div class="modules-layout">
+            <div class="modules-column">
+              <article class="module-card tall">
+                <p class="module-index">01 · Pulse</p>
+                <h3>Machine Health</h3>
+                <p>
+                  Tracks machine condition through electrical behavior, load variation, and thermal
+                  patterns. It surfaces abnormal conditions and keeps a timeline of faults and
+                  events.
+                </p>
+              </article>
+
+              <article class="module-card">
+                <p class="module-index">03 · Vault</p>
+                <h3>Component Intelligence</h3>
+                <p>
+                  Connects observed machine behavior to physical components, helping identify when
+                  inspection or replacement should be considered from real operating evidence.
+                </p>
+              </article>
+
+              <article class="module-card">
+                <p class="module-index">05 · Lens</p>
+                <h3>System View</h3>
+                <p>
+                  Unifies machine-level modules into a single operating perspective across status,
+                  trends, and consolidated action points.
+                </p>
+              </article>
+            </div>
+
+            <div class="modules-column stagger-right">
+              <article class="module-card">
+                <p class="module-index">02 · Flow</p>
+                <h3>Production Behavior</h3>
+                <p>
+                  Understands runtime, idle states, cycles, downtime, and energy per unit so
+                  production behavior can be interpreted over time instead of logged manually.
+                </p>
+              </article>
+
+              <article class="module-card tall">
+                <p class="module-index">04 · Grid</p>
+                <h3>Power Intelligence</h3>
+                <p>
+                  Analyzes voltage imbalance, approximate power factor, energy usage trends, and
+                  electrical inefficiencies with an emphasis on structured, traceable outputs.
+                </p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-divider" aria-hidden="true"></div>
+
+      <!-- TECHNICAL LAYERS -->
+      <section class="section" aria-labelledby="layers-heading">
+        <div class="container layer-stack">
+          <div class="split-row">
+            <article class="technical-card">
+              <p class="section-label">Layer 01</p>
+              <h2 id="layers-heading">STICH is the signal foundation.</h2>
+              <p class="section-copy">
+                STICH is the open-source edge runtime beneath TorqLoop. It connects to machines and
+                sensors, converts raw inputs into structured typed data, and preserves consistency,
+                units, and context close to the hardware.
+              </p>
+            </article>
+
+            <div class="technical-visual" aria-label="STICH processing stages: raw input, typed data, portable edge">
+              <div class="diagram-grid">
+                <div class="diagram-row">
+                  <div class="diagram-box">
+                    <strong>Raw Input</strong>
+                    <span>Voltage, current, state and environmental signals</span>
+                  </div>
+                  <div class="diagram-box">
+                    <strong>Typed Data</strong>
+                    <span>Units, timestamps and machine context applied</span>
+                  </div>
+                  <div class="diagram-box">
+                    <strong>Portable Edge</strong>
+                    <span>Hardware-close and reusable across environments</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="split-row reverse">
+            <div class="technical-visual" aria-label="Logic interpretation: energy, runtime, stress">
+              <div class="diagram-grid">
+                <div class="diagram-row">
+                  <div class="diagram-box">
+                    <strong>Energy</strong>
+                    <span>Computed from current and voltage</span>
+                  </div>
+                  <div class="diagram-box">
+                    <strong>Runtime</strong>
+                    <span>Run and idle behavior detection</span>
+                  </div>
+                  <div class="diagram-box">
+                    <strong>Stress</strong>
+                    <span>Trend and load interpretation</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <article class="technical-card">
+              <p class="section-label">Layer 02</p>
+              <h2>Deterministic logic interprets the signals.</h2>
+              <p class="section-copy">
+                Once data is structured, TorqLoop applies rule-based and physics-driven logic to
+                interpret it. Outputs are designed for explainability, so each result can be traced
+                back to measurable machine behavior.
+              </p>
+              <ul>
+                <li>Energy computation from electrical behavior</li>
+                <li>Machine run and idle state detection</li>
+                <li>Stress, load, and trend interpretation</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="split-row">
+            <article class="technical-card">
+              <p class="section-label">Layer 03</p>
+              <h2>Modules turn interpretation into practical system understanding.</h2>
+              <p class="section-copy">
+                The system stays modular by design. Pulse, Flow, Vault, Grid, and Lens each hold a
+                clear responsibility so machine intelligence remains composable, transparent, and
+                usable without hidden coupling.
+              </p>
+            </article>
+
+            <div class="technical-visual" aria-label="Module output areas: health, behavior, action">
+              <div class="diagram-grid">
+                <div class="diagram-row">
+                  <div class="diagram-box">
+                    <strong>Health</strong>
+                    <span>Condition and abnormality tracking</span>
+                  </div>
+                  <div class="diagram-box">
+                    <strong>Behavior</strong>
+                    <span>Production and downtime context</span>
+                  </div>
+                  <div class="diagram-box">
+                    <strong>Action</strong>
+                    <span>Consolidated operating understanding</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STATEMENT -->
+      <section class="statement" aria-labelledby="statement-heading">
+        <div class="container statement-shell">
+          <h2 id="statement-heading">Not dashboards. Not abstractions. Signals to understanding to action.</h2>
+          <p>
+            TorqLoop is not a generic IoT platform, a dashboard-only product, or a black-box AI
+            layer. It is focused on understanding machine behavior through signals.
+          </p>
+        </div>
+      </section>
+
+      <div class="section-divider" aria-hidden="true"></div>
+
+      <!-- PRINCIPLES -->
+      <section class="section" id="principles" aria-labelledby="principles-heading">
+        <div class="container">
+          <p class="section-label">Principles</p>
+          <div class="principles-grid">
+            <article class="principle-card">
+              <h3>Deterministic First</h3>
+              <p>The system prioritizes rule-based, physics-driven logic over opaque models.</p>
+            </article>
+            <article class="principle-card">
+              <h3>Signal-Driven</h3>
+              <p>Insights originate from measurable machine signals, not manual input.</p>
+            </article>
+            <article class="principle-card">
+              <h3>Explainability</h3>
+              <p>Every output should be interpretable, traceable, and grounded in evidence.</p>
+            </article>
+            <article class="principle-card">
+              <h3>Edge-Oriented</h3>
+              <p>Operation stays close to the machine rather than depending on constant cloud access.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-divider" aria-hidden="true"></div>
+
+      <!-- SUMMARY -->
+      <section class="section" aria-labelledby="summary-heading">
+        <div class="container summary-block">
+          <div class="summary-copy">
+            <p class="section-label">Summary</p>
+            <h2 id="summary-heading">A practical system for understanding machines.</h2>
+            <div class="section-copy">
+              <p>
+                TorqLoop is under active development with a current focus on reliable signal
+                interpretation, deterministic logic models, and real-world deployment stability.
+              </p>
+              <p>
+                It begins with signals, builds structured meaning on top of them, and presents the
+                result as a clear industrial intelligence system rather than a marketing surface.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <span class="brand-mark" style="width:2rem;height:2rem;font-size:0.6rem;">TL</span>
+          <div>
+            <p class="footer-title">TorqLoop</p>
+            <p class="footer-tagline">Open system for industrial intelligence.</p>
+          </div>
+        </div>
+        <div class="footer-right">
+          <p class="footer-copy">Built on structured signals, deterministic logic,</p>
+          <p class="footer-copy">and modular design.</p>
+        </div>
+      </div>
+    </footer>
   </body>
 </html>
